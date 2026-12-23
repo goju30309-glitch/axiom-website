@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXIOM – Bloc A Social Studies Portal</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%23FBF7E9' stroke='%23B99A35' stroke-width='6'/%3E%3Ctext x='60' y='68' text-anchor='middle' fill='%23172B43' font-family='Georgia,serif' font-weight='bold' font-size='22'%3EAXIOM%3C/text%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%23FBF7E9' stroke='%23B99A35' stroke-width='6'/%3E%3Ctext x='60' y='68' text-anchor='middle' fill='%23172B43' font-family='Georgia,serif' font-weight='bold' font-size='22'%3EAXIOM%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Serif (Playfair Display) & Sans (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- React 18 & Babel Standalone -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Lucide Icons (UMD) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    body {
+      background-color: #fbf7e9;
+      color: #172b43;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    // Lightweight React wrapper for Lucide UMD icons
+    function LucideIcon({ name, className = 'w-4 h-4', ...props }) {
+      const ref = useRef(null);
+      useEffect(() => {
+        if (!ref.current || !window.lucide) return;
+        ref.current.innerHTML = '';
+        const iconDef = window.lucide.icons[name];
+        if (!iconDef) return;
+        const svg = window.lucide.createElement(iconDef);
+        svg.setAttribute('class', className);
+        ref.current.appendChild(svg);
+      }, [name, className]);
+      return <span ref={ref} className="inline-flex items-center justify-center shrink-0" {...props} />;
+    }
+
+    // Icon aliases matching original React code
+    const Shield = (p) => <LucideIcon name="Shield" {...p} />;
+    const Users = (p) => <LucideIcon name="Users" {...p} />;
+    const Award = (p) => <LucideIcon name="Award" {...p} />;
+    const Wallet = (p) => <LucideIcon name="Wallet" {...p} />;
+    const MessageSquare = (p) => <LucideIcon name="MessageSquare" {...p} />;
+    const Megaphone = (p) => <LucideIcon name="Megaphone" {...p} />;
+    const History = (p) => <LucideIcon name="History" {...p} />;
+    const Settings = (p) => <LucideIcon name="Settings" {...p} />;
+    const LogIn = (p) => <LucideIcon name="LogIn" {...p} />;
+    const LogOut = (p) => <LucideIcon name="LogOut" {...p} />;
+    const Plus = (p) => <LucideIcon name="Plus" {...p} />;
+    const Trash2 = (p) => <LucideIcon name="Trash2" {...p} />;
+    const Check = (p) => <LucideIcon name="Check" {...p} />;
+    const X = (p) => <LucideIcon name="X" {...p} />;
+    const Search = (p) => <LucideIcon name="Search" {...p} />;
+    const Lock = (p) => <LucideIcon name="Lock" {...p} />;
+    const ImageIcon = (p) => <LucideIcon name="Image" {...p} />;
+    const RefreshCw = (p) => <LucideIcon name="RefreshCw" {...p} />;
+    const Upload = (p) => <LucideIcon name="Upload" {...p} />;
+    const RotateCcw = (p) => <LucideIcon name="RotateCcw" {...p} />;
+    const RotateCw = (p) => <LucideIcon name="RotateCw" {...p} />;
+    const Heart = (p) => <LucideIcon name="Heart" {...p} />;
+    const MessageCircle = (p) => <LucideIcon name="MessageCircle" {...p} />;
+    const Repeat2 = (p) => <LucideIcon name="Repeat2" {...p} />;
+    const TrendingUp = (p) => <LucideIcon name="TrendingUp" {...p} />;
+    const TrendingDown = (p) => <LucideIcon name="TrendingDown" {...p} />;
+    const Scale = (p) => <LucideIcon name="Scale" {...p} />;
+    const Home = (p) => <LucideIcon name="Home" {...p} />;
+    const LayoutDashboard = (p) => <LucideIcon name="LayoutDashboard" {...p} />;
+    const UserCheck = (p) => <LucideIcon name="UserCheck" {...p} />;
+    const Menu = (p) => <LucideIcon name="Menu" {...p} />;
+    const CalendarCheck = (p) => <LucideIcon name="CalendarCheck" {...p} />;
+
+    // ============================================================================
+    // DEFAULT CONFIGURATION & INITIAL STATE
+    // ============================================================================
+    const DEFAULT_SITE_CONFIG = {
+      id: 'main',
+      portalName: 'AXIOM',
+      title: 'AXIOM',
+      organization: 'Social Studies – Bloc A',
+      batch: 'Academic Batch 2026–2030',
+      academicBatch: '2026–2030',
+      tagline: 'A Community of Knowledge, Accountability, and Excellence.',
+      heroDescription:
+        'The official online class portal of Bloc A Social Studies, Batch 2026–2030. Promoting academic excellence, financial transparency, and student unity.',
+      welcomeNotice:
+        'Welcome to the official digital portal of Bloc A Social Studies. All financial records, student directories, and officer rosters are maintained with transparency and academic integrity.',
+      footerText: '© 2026 AXIOM – Bloc A Social Studies. All rights reserved.',
+      logoUrl: '',
+    };
+
+    const ROLES = ['ADMIN', 'SECRETARY', 'TREASURER', 'AUDITOR', 'OFFICER', 'STUDENT'];
+
+    const INITIAL_ACCOUNTS = [];
+
+    const INITIAL_STUDENTS = [
+      {
+        id: 'stu-1',
+        fullName: 'Maria Clara Santos',
+        course: 'Social Studies – Bloc A',
+        bio: 'Aspiring educator passionate about Philippine history and civic engagement.',
+        avatarUrl: '',
+      },
+      {
+        id: 'stu-2',
+        fullName: 'David L. Reyes',
+        course: 'Social Studies – Bloc A',
+        bio: 'Student leader and debate club member.',
+        avatarUrl: '',
+      },
+      {
+        id: 'stu-3',
+        fullName: 'Angela Cruz',
+        course: 'Social Studies – Bloc A',
+        bio: 'Research enthusiast focused on sociology and cultural heritage.',
+        avatarUrl: '',
+      },
+    ];
+
+    const INITIAL_OFFICERS = [
+      { id: 'off-1', fullName: 'Maria Clara Santos', position: 'President', avatarUrl: '' },
+      { id: 'off-2', fullName: 'David L. Reyes', position: 'Vice President', avatarUrl: '' },
+      { id: 'off-3', fullName: 'Angela Cruz', position: 'Secretary', avatarUrl: '' },
+    ];
+
+    const INITIAL_TRANSACTIONS = [
+      {
+        id: 'tx-1',
+        type: 'INCOME',
+        title: 'Initial Class Fund Collection',
+        amount: 1500,
+        date: '2026-08-15',
+        category: 'Collection',
+        notes: 'First semester voluntary contribution.',
+        recordedBy: 'Portal Administrator',
+        evidenceUrl: '',
+      },
+      {
+        id: 'tx-2',
+        type: 'EXPENSE',
+        title: 'Syllabus & Handout Printing',
+        amount: 200,
+        date: '2026-08-18',
+        category: 'Printing',
+        notes: 'Printed materials for Bloc A orientation.',
+        recordedBy: 'Portal Administrator',
+        evidenceUrl: '',
+      },
+    ];
+
+    const INITIAL_ANNOUNCEMENTS = [
+      {
+        id: 'ann-1',
+        title: 'Welcome to AXIOM – Bloc A Social Studies!',
+        description:
+          'Our official online class portal is now live. Check the Financial Transparency board and Class Threads regularly for updates.',
+        date: '2026-08-20',
+        author: 'Portal Administrator',
+        imageUrl: '',
+      },
+    ];
+
+    const INITIAL_THREADS = [
+      {
+        id: 'th-1',
+        authorId: 'acc-admin',
+        authorName: 'Portal Administrator',
+        authorAvatar: '',
+        content: 'Welcome to Class Threads! Feel free to share announcements, study notes, and photos here.',
+        mediaUrl: '',
+        mediaType: '',
+        createdAt: new Date().toISOString(),
+        likes: [],
+        reposts: [],
+        comments: [],
+      },
+    ];
+
+    // ============================================================================
+    // UTILITY FUNCTIONS & PERSISTENCE
+    // ============================================================================
+    const formatPHP = (amount) =>
+      new Intl.NumberFormat('en-PH', {
+        style: 'currency',
+        currency: 'PHP',
+        minimumFractionDigits: 2,
+      }).format(Number(amount || 0));
+
+    const loadState = (key, fallback) => {
+      try {
+        const raw = localStorage.getItem(`axiom_portal_${key}`);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const saveState = (key, value) => {
+      try {
+        localStorage.setItem(`axiom_portal_${key}`, JSON.stringify(value));
+      } catch {
+        // Ignore storage quota errors gracefully
+      }
+    };
+
+    // ============================================================================
+    // REUSABLE UI COMPONENTS
+    // ============================================================================
+    function AxiomCrest({ src, size = 48, className = '' }) {
+      if (src) {
+        return (
+          <img
+            src={src}
+            alt="AXIOM Logo"
+            style={{ width: size, height: size }}
+            className={`rounded-full object-cover ${className}`}
+          />
+        );
+      }
+
+      return (
+        <svg width={size} height={size} viewBox="0 0 120 120" className={className} aria-label="AXIOM Crest">
+          <defs>
+            <linearGradient id="axiomGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#D4AF37" />
+              <stop offset="100%" stopColor="#B99A35" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="#FBF7E9" stroke="url(#axiomGold)" strokeWidth="4" />
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#172B43" strokeWidth="1.5" strokeDasharray="3 3" />
+          <path d="M28 70 Q44 64 60 72 Q76 64 92 70 L92 84 Q76 78 60 86 Q44 78 28 84 Z" fill="url(#axiomGold)" />
+          <circle cx="60" cy="40" r="18" fill="none" stroke="url(#axiomGold)" strokeWidth="2.5" />
+          <ellipse cx="60" cy="40" rx="8" ry="18" fill="none" stroke="url(#axiomGold)" strokeWidth="1.5" />
+          <line x1="42" y1="40" x2="78" y2="40" stroke="url(#axiomGold)" strokeWidth="1.5" />
+          <text x="60" y="65" textAnchor="middle" fill="#172B43" fontFamily="Georgia, serif" fontWeight="bold" fontSize="16" letterSpacing="2">
+            AXIOM
+          </text>
+          <text x="60" y="99" textAnchor="middle" fill="#315B78" fontFamily="sans-serif" fontWeight="bold" fontSize="6.5" letterSpacing="1.2">
+            BLOC A 26&apos;-30&apos;
+          </text>
+        </svg>
+      );
+    }
+
+    function Avatar({ src, name = 'User', size = 'md' }) {
+      const sizes = {
+        sm: 'w-8 h-8 text-xs',
+        md: 'w-10 h-10 text-sm',
+        lg: 'w-14 h-14 text-lg',
+        xl: 'w-20 h-20 text-2xl',
+      };
+      const initials = name
+        .split(' ')
+        .filter(Boolean)
+        .map((n) => n[0])
+        .slice(0, 2)
+        .join('')
+        .toUpperCase();
+
+      if (src) {
+        return (
+          <img
+            src={src}
+            alt={name}
+            className={`${sizes[size] || sizes.md} rounded-full object-cover border-2 border-[#B99A35] shrink-0`}
+          />
+        );
+      }
+
+      return (
+        <div
+          className={`${sizes[size] || sizes.md} rounded-full bg-[#172B43] text-[#FBF7E9] border-2 border-[#B99A35] flex items-center justify-center font-serif font-bold shrink-0`}
+          aria-label={name}
+        >
+          {initials || 'U'}
+        </div>
+      );
+    }
+
+    function RoleBadge({ role }) {
+      const styles = {
+        ADMIN: 'bg-[#B99A35] text-[#172B43]',
+        SECRETARY: 'bg-sky-100 text-sky-900',
+        TREASURER: 'bg-emerald-100 text-emerald-900',
+        AUDITOR: 'bg-indigo-100 text-indigo-900',
+        OFFICER: 'bg-amber-100 text-amber-900',
+        STUDENT: 'bg-slate-200 text-slate-800',
+      };
+      return (
+        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${styles[role] || styles.STUDENT}`}>
+          {role || 'STUDENT'}
+        </span>
+      );
+    }
+
+    function ConfirmModal({ confirmState, onClose }) {
+      if (!confirmState?.open) return null;
+
+      return (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border-2 border-[#B99A35] space-y-4">
+            <h4 className="font-serif text-lg font-bold text-[#172B43]">{confirmState.title}</h4>
+            <p className="text-sm text-slate-600">{confirmState.message}</p>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  confirmState.onConfirm?.();
+                  onClose();
+                }}
+                className="px-4 py-2 rounded-lg bg-[#172B43] hover:bg-[#315B78] text-[#FBF7E9] text-xs font-bold"
+              >
+                {confirmState.confirmText || 'Confirm'}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function LoginModal({ open, onClose, accounts, siteConfig, onLoginSuccess, onSetupAdmin, addToast }) {
+      const isInitialSetup = accounts.length === 0;
+      const [fullName, setFullName] = useState('');
+      const [username, setUsername] = useState('');
+      const [password, setPassword] = useState('');
+      const [confirmPassword, setConfirmPassword] = useState('');
+      const [error, setError] = useState('');
+
+      if (!open) return null;
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        setError('');
+
+        if (isInitialSetup) {
+          if (password.length < 6) {
+            setError('Password must be at least 6 characters long.');
+            return;
+          }
+          if (password !== confirmPassword) {
+            setError('Passwords do not match.');
+            return;
+          }
+          const adminAccount = {
+            id: `acc-admin-${Date.now()}`,
+            username: username.trim(),
+            password,
+            fullName: fullName.trim() || 'Super Administrator',
+            role: 'ADMIN',
+            bio: 'Main Administrator of AXIOM – Bloc A Social Studies.',
+            avatarUrl: '',
+            permissions: ['ALL'],
+          };
+          onSetupAdmin(adminAccount);
+          setFullName('');
+          setUsername('');
+          setPassword('');
+          setConfirmPassword('');
+          onLoginSuccess(adminAccount);
+          addToast('Super Admin account created and secured!');
+          return;
+        }
+
+        const found = accounts.find(
+          (a) => a.username.toLowerCase() === username.trim().toLowerCase() && a.password === password
+        );
+        if (!found) {
+          setError('Invalid username or password. Please try again.');
+          return;
+        }
+        setUsername('');
+        setPassword('');
+        onLoginSuccess(found);
+        addToast(`Signed in as ${found.fullName}`);
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-[#B99A35] relative">
+            <button onClick={onClose} className="absolute top-4 right-4 text-slate-400 hover:text-[#172B43]" aria-label="Close login">
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex flex-col items-center mb-5">
+              <div className="bg-[#FBF7E9] rounded-full p-1.5 border-2 border-[#B99A35] shadow-md mb-2">
+                <AxiomCrest src={siteConfig?.logoUrl} size={76} />
+              </div>
+              <h4 className="font-serif text-lg font-bold text-[#172B43]">
+                {isInitialSetup
+                  ? 'Initial Super Admin Setup'
+                  : `${siteConfig?.title || siteConfig?.portalName || 'AXIOM'} Portal`}
+              </h4>
+              <p className="text-[11px] text-slate-500 text-center mt-0.5 italic">
+                {isInitialSetup
+                  ? 'No administrator exists yet. Create your private Super Admin account to secure this portal.'
+                  : `"${siteConfig?.tagline || DEFAULT_SITE_CONFIG.tagline}"`}
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {error && (
+                <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs">
+                  {error}
+                </div>
+              )}
+              {isInitialSetup && (
+                <div>
+                  <label className="block text-xs font-semibold text-[#172B43] mb-1">Full Name</label>
+                  <input
+                    type="text"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Your full name"
+                    className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-[#B99A35] focus:outline-none"
+                  />
+                </div>
+              )}
+              <div>
+                <label className="block text-xs font-semibold text-[#172B43] mb-1">Username</label>
+                <input
+                  type="text"
+                  required
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Enter username"
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-[#B99A35] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#172B43] mb-1">Password</label>
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-[#B99A35] focus:outline-none"
+                />
+              </div>
+              {isInitialSetup && (
+                <div>
+                  <label className="block text-xs font-semibold text-[#172B43] mb-1">Confirm Password</label>
+                  <input
+                    type="password"
+                    required
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-[#B99A35] focus:outline-none"
+                  />
+                </div>
+              )}
+              <button
+                type="submit"
+                className="w-full py-2.5 rounded-lg bg-[#172B43] hover:bg-[#315B78] text-[#FBF7E9] font-bold text-sm transition shadow-md"
+              >
+                {isInitialSetup ? 'Create Super Admin Account' : "Sign In to Members' Portal"}
+              </button>
+              {!isInitialSetup && (
+                <p className="text-[11px] text-center text-slate-500">
+                  Authorized members only. Contact the administrator for account access.
+                </p>
+              )}
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    // ============================================================================
+    // MAIN VIEWS
+    // ============================================================================
+    function HomeView({ siteConfig, summary, students, officers, navigateTo }) {
+      return (
+        <div className="space-y-12 pb-8">
+          <section className="bg-gradient-to-br from-[#172B43] via-[#1f3958] to-[#315B78] text-[#FBF7E9] border-b-4 border-[#B99A35]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+              <div className="flex flex-col lg:flex-row items-center gap-10">
+                <div className="shrink-0">
+                  <div className="bg-[#FBF7E9] rounded-full p-3 shadow-2xl border-4 border-[#B99A35] ring-8 ring-[#B99A35]/20">
+                    <AxiomCrest src={siteConfig.logoUrl} size={200} className="w-40 h-40 sm:w-52 sm:h-52" />
+                  </div>
+                </div>
+                <div className="text-center lg:text-left flex-1">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#B99A35]/20 border border-[#B99A35] text-[#FBF7E9] text-xs font-semibold tracking-widest uppercase mb-4">
+                    <Award className="w-3.5 h-3.5 text-[#B99A35]" />
+                    Academic Batch {siteConfig.academicBatch || siteConfig.batch}
+                  </span>
+                  <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-wide text-white leading-tight">
+                    {siteConfig.title || siteConfig.portalName} <span className="text-[#B99A35]">–</span> {siteConfig.organization}
+                  </h1>
+                  <p className="mt-4 text-lg sm:text-xl font-serif italic text-[#FBF7E9]/90">
+                    &ldquo;{siteConfig.tagline}&rdquo;
+                  </p>
+                  <p className="mt-4 text-sm sm:text-base text-[#FBF7E9]/75 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    {siteConfig.heroDescription || siteConfig.welcomeNotice}
+                  </p>
+                  <div className="mt-8 flex flex-wrap justify-center lg:justify-start gap-3">
+                    <button
+                      onClick={() => navigateTo('finance')}
+                      className="px-6 py-3 rounded-xl bg-[#B99A35] hover:bg-[#a6892d] text-[#172B43] font-bold text-sm shadow-lg transition"
+                    >
+                      View Financial Transparency
+                    </button>
+                    <button
+                      onClick={() => navigateTo('directory')}
+                      className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-[#FBF7E9]/30 text-white font-semibold text-sm transition"
+                    >
+                      Student Directory
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#B99A35]/30">
+                <div className="flex items-center justify-between text-emerald-700 mb-2">
+                  <span className="text-xs font-bold uppercase tracking-wider">Current Class Balance</span>
+                  <Scale className="w-5 h-5 text-[#B99A35]" />
+                </div>
+                <div className="font-serif text-3xl font-bold text-[#172B43]">{formatPHP(summary.balance)}</div>
+              </div>
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#B99A35]/30">
+                <div className="flex items-center justify-between text-[#315B78] mb-2">
+                  <span className="text-xs font-bold uppercase tracking-wider">Registered Students</span>
+                  <Users className="w-5 h-5 text-[#B99A35]" />
+                </div>
+                <div className="font-serif text-3xl font-bold text-[#172B43]">{students.length}</div>
+              </div>
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#B99A35]/30">
+                <div className="flex items-center justify-between text-[#315B78] mb-2">
+                  <span className="text-xs font-bold uppercase tracking-wider">Class Officers</span>
+                  <Award className="w-5 h-5 text-[#B99A35]" />
+                </div>
+                <div className="font-serif text-3xl font-bold text-[#172B43]">{officers.length}</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      );
+    }
+
+    function FinanceView({ transactions, summary, canManage, currentAccount, onAddTransaction, onDeleteTransaction }) {
+      const [filterType, setFilterType] = useState('ALL');
+      const [form, setForm] = useState({
+        type: 'INCOME',
+        title: '',
+        amount: '',
+        date: new Date().toISOString().split('T')[0],
+        category: 'Collection',
+        notes: '',
+      });
+      const filtered = transactions.filter((t) => (filterType === 'ALL' ? true : t.type === filterType));
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!form.title.trim() || !Number(form.amount)) return;
+        onAddTransaction({
+          id: `tx-${Date.now()}`,
+          type: form.type,
+          title: form.title.trim(),
+          amount: Number(form.amount),
+          date: form.date,
+          category: form.category,
+          notes: form.notes,
+          recordedBy: currentAccount?.fullName || 'Authorized Officer',
+        });
+        setForm({ ...form, title: '', amount: '', notes: '' });
+      };
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div>
+            <h1 className="font-serif text-3xl font-bold text-[#172B43]">Financial Transparency</h1>
+            <p className="text-sm text-slate-600 mt-1">Real-time public ledger of class income, expenses, and remaining balance.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border-l-4 border-emerald-600">
+              <div className="flex items-center justify-between text-emerald-700 text-xs font-bold uppercase tracking-wider">
+                <span>Total Income</span>
+                <TrendingUp className="w-5 h-5" />
+              </div>
+              <div className="font-serif text-3xl font-bold text-emerald-700 mt-2">{formatPHP(summary.totalIncome)}</div>
+            </div>
+            <div className="bg-white rounded-2xl p-6 shadow-sm border-l-4 border-red-600">
+              <div className="flex items-center justify-between text-red-700 text-xs font-bold uppercase tracking-wider">
+                <span>Total Expenses</span>
+                <TrendingDown className="w-5 h-5" />
+              </div>
+              <div className="font-serif text-3xl font-bold text-red-700 mt-2">{formatPHP(summary.totalExpenses)}</div>
+            </div>
+            <div className="bg-[#172B43] text-[#FBF7E9] rounded-2xl p-6 shadow-md border-l-4 border-[#B99A35]">
+              <div className="flex items-center justify-between text-[#B99A35] text-xs font-bold uppercase tracking-wider">
+                <span>Current Balance</span>
+                <Scale className="w-5 h-5" />
+              </div>
+              <div className="font-serif text-3xl font-bold text-white mt-2">{formatPHP(summary.balance)}</div>
+            </div>
+          </div>
+
+          {canManage && (
+            <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-6 shadow-sm border border-[#B99A35]/30 space-y-4">
+              <h2 className="font-serif text-lg font-bold text-[#172B43]">Record New Transaction</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                  <option value="INCOME">INCOME (+)</option>
+                  <option value="EXPENSE">EXPENSE (-)</option>
+                </select>
+                <input type="text" required placeholder="Description" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm lg:col-span-2" />
+                <input type="number" required min="1" step="0.01" placeholder="Amount (PHP)" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              </div>
+              <button type="submit" className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#B99A35] text-[#172B43] text-xs font-bold hover:bg-[#a6892d]">
+                <Plus className="w-4 h-4" /> Add Transaction
+              </button>
+            </form>
+          )}
+
+          <div className="bg-white rounded-2xl shadow-sm border border-[#B99A35]/30 overflow-hidden">
+            <div className="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <h3 className="font-serif text-lg font-bold text-[#172B43]">Transaction History</h3>
+              <div className="flex gap-2">
+                {['ALL', 'INCOME', 'EXPENSE'].map((f) => (
+                  <button key={f} onClick={() => setFilterType(f)} className={`px-3 py-1 rounded-full text-xs font-bold transition ${filterType === f ? 'bg-[#172B43] text-[#FBF7E9]' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
+                    {f}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-[#FBF7E9] text-[#172B43] text-xs uppercase">
+                  <tr>
+                    <th className="px-4 py-3">Date</th>
+                    <th className="px-4 py-3">Description</th>
+                    <th className="px-4 py-3">Type</th>
+                    <th className="px-4 py-3">Amount</th>
+                    <th className="px-4 py-3">Recorded By</th>
+                    {canManage && <th className="px-4 py-3 text-right">Action</th>}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filtered.map((tx) => (
+                    <tr key={tx.id} className="hover:bg-[#FBF7E9]/40">
+                      <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{tx.date}</td>
+                      <td className="px-4 py-3 font-medium text-[#172B43]">{tx.title}</td>
+                      <td className="px-4 py-3">
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${tx.type === 'INCOME' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
+                          {tx.type}
+                        </span>
+                      </td>
+                      <td className={`px-4 py-3 font-bold whitespace-nowrap ${tx.type === 'INCOME' ? 'text-emerald-700' : 'text-red-700'}`}>
+                        {tx.type === 'INCOME' ? '+' : '-'}{formatPHP(tx.amount)}
+                      </td>
+                      <td className="px-4 py-3 text-slate-600">{tx.recordedBy}</td>
+                      {canManage && (
+                        <td className="px-4 py-3 text-right">
+                          <button onClick={() => onDeleteTransaction(tx.id)} className="text-red-600 hover:text-red-800 p-1" title="Delete transaction">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                  {filtered.length === 0 && (
+                    <tr>
+                      <td colSpan={canManage ? 6 : 5} className="px-4 py-8 text-center text-slate-500">No transactions recorded.</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function DirectoryView({ students }) {
+      const [query, setQuery] = useState('');
+      const filtered = students.filter((s) => s.fullName.toLowerCase().includes(query.toLowerCase()));
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 className="font-serif text-3xl font-bold text-[#172B43]">Student Directory</h1>
+              <p className="text-sm text-slate-600 mt-1">Official public roster of Bloc A Social Studies students.</p>
+            </div>
+            <div className="relative w-full sm:w-72">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input type="text" placeholder="Search student name..." value={query} onChange={(e) => setQuery(e.target.value)} className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#B99A35] focus:outline-none" />
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((s) => (
+              <div key={s.id} className="bg-white rounded-2xl p-6 shadow-sm border border-[#B99A35]/30 flex items-center gap-4">
+                <Avatar src={s.avatarUrl} name={s.fullName} size="lg" />
+                <div>
+                  <h3 className="font-serif text-lg font-bold text-[#172B43]">{s.fullName}</h3>
+                  <p className="text-xs font-semibold text-[#B99A35]">{s.course}</p>
+                  <p className="text-xs text-slate-600 mt-1">{s.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function OfficersView({ officers }) {
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div>
+            <h1 className="font-serif text-3xl font-bold text-[#172B43]">Class Officers</h1>
+            <p className="text-sm text-slate-600 mt-1">Elected student leadership of AXIOM – Bloc A Social Studies.</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {officers.map((o) => (
+              <div key={o.id} className="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-[#B99A35] text-center space-y-3">
+                <div className="flex justify-center">
+                  <Avatar src={o.avatarUrl} name={o.fullName} size="xl" />
+                </div>
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#172B43]">{o.fullName}</h3>
+                  <span className="inline-block mt-1 px-3 py-1 rounded-full bg-[#172B43] text-[#FBF7E9] text-xs font-bold uppercase tracking-wider">
+                    {o.position}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function MemberDashboardView({ account, siteConfig, summary, announcements, threads, students, navigateTo }) {
+      const latestAnn = announcements[0];
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+          <div className="bg-gradient-to-r from-[#172B43] to-[#315B78] rounded-2xl p-6 sm:p-8 text-[#FBF7E9] shadow-lg border-b-4 border-[#B99A35] flex flex-col sm:flex-row items-center gap-6">
+            <Avatar src={account.avatarUrl} name={account.fullName} size="xl" />
+            <div className="text-center sm:text-left flex-1">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+                <RoleBadge role={account.role} />
+                <span className="text-xs text-[#FBF7E9]/70">@{account.username}</span>
+                <span className="text-xs text-[#B99A35] font-semibold">&bull; {siteConfig?.title || 'AXIOM'} ({siteConfig?.academicBatch || '2026–2030'})</span>
+              </div>
+              <h1 className="font-serif text-2xl sm:text-3xl font-bold text-white">Welcome back, {account.fullName}</h1>
+              <p className="text-sm text-[#FBF7E9]/80 mt-1">{account.bio || `Official member of ${siteConfig?.organization || 'Bloc A Social Studies'}.`}</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <button onClick={() => navigateTo('threads')} className="bg-white p-5 rounded-2xl border border-[#B99A35]/30 shadow-sm text-left hover:shadow-md transition">
+              <MessageSquare className="w-6 h-6 text-[#B99A35] mb-2" />
+              <div className="font-serif text-2xl font-bold text-[#172B43]">{threads.length}</div>
+              <div className="text-xs text-slate-500">Class Threads</div>
+            </button>
+            <button onClick={() => navigateTo('announcements')} className="bg-white p-5 rounded-2xl border border-[#B99A35]/30 shadow-sm text-left hover:shadow-md transition">
+              <Megaphone className="w-6 h-6 text-[#B99A35] mb-2" />
+              <div className="font-serif text-2xl font-bold text-[#172B43]">{announcements.length}</div>
+              <div className="text-xs text-slate-500">Announcements</div>
+            </button>
+            <button onClick={() => navigateTo('attendance')} className="bg-white p-5 rounded-2xl border border-[#B99A35]/30 shadow-sm text-left hover:shadow-md transition">
+              <CalendarCheck className="w-6 h-6 text-[#B99A35] mb-2" />
+              <div className="font-serif text-2xl font-bold text-[#172B43]">{students.length}</div>
+              <div className="text-xs text-slate-500">Attendance Tracker</div>
+            </button>
+            <button onClick={() => navigateTo('finance')} className="bg-white p-5 rounded-2xl border border-[#B99A35]/30 shadow-sm text-left hover:shadow-md transition">
+              <Wallet className="w-6 h-6 text-[#B99A35] mb-2" />
+              <div className="font-serif text-2xl font-bold text-[#172B43]">{formatPHP(summary.balance)}</div>
+              <div className="text-xs text-slate-500">Class Balance</div>
+            </button>
+          </div>
+          <div className="flex justify-end">
+            <button
+              onClick={() => navigateTo('profile')}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#172B43] text-[#FBF7E9] text-xs font-bold hover:bg-[#315B78] transition"
+            >
+              <UserCheck className="w-4 h-4 text-[#B99A35]" /> Edit My Profile (Photo &amp; Bio)
+            </button>
+          </div>
+          {latestAnn && (
+            <div className="bg-white rounded-2xl p-6 shadow-sm border-l-4 border-[#B99A35]">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#B99A35]">Latest Announcement</span>
+              <h3 className="font-serif text-xl font-bold text-[#172B43] mt-1">{latestAnn.title}</h3>
+              <p className="text-sm text-slate-600 mt-1">{latestAnn.description}</p>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function ThreadsView({ threads, currentAccount, onAddThread, onToggleLike, onDeleteThread }) {
+      const [content, setContent] = useState('');
+      const [mediaUrl, setMediaUrl] = useState('');
+      const [mediaType, setMediaType] = useState('');
+      const mediaInputRef = useRef(null);
+
+      const handleMediaChange = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const isVideo = file.type.startsWith('video/');
+        const isImage = file.type.startsWith('image/');
+        if (!isImage && !isVideo) return;
+        const reader = new FileReader();
+        reader.onload = () => { setMediaUrl(reader.result); setMediaType(isVideo ? 'video' : 'image'); };
+        reader.readAsDataURL(file);
+      };
+
+      const clearMedia = () => { setMediaUrl(''); setMediaType(''); if (mediaInputRef.current) mediaInputRef.current.value = ''; };
+      const submit = (e) => {
+        e.preventDefault();
+        if (!content.trim() && !mediaUrl) return;
+        onAddThread({ content: content.trim(), mediaUrl, mediaType });
+        setContent('');
+        clearMedia();
+      };
+
+      return (
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div>
+            <h1 className="font-serif text-3xl font-bold text-[#172B43]">Class Threads</h1>
+            <p className="text-sm text-slate-600 mt-1">Private discussion feed for Bloc A members.</p>
+          </div>
+          <form onSubmit={submit} className="bg-white rounded-2xl p-5 shadow-sm border border-[#B99A35]/30 space-y-3">
+            <textarea rows={3} placeholder="Share an update, study note, photo, or video with the class..." value={content} onChange={(e) => setContent(e.target.value)} className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#B99A35] focus:outline-none" />
+            {mediaUrl && (
+              <div className="relative rounded-xl overflow-hidden border border-[#B99A35]/40 bg-slate-50">
+                <button type="button" onClick={clearMedia} className="absolute top-2 right-2 z-10 p-1.5 rounded-full bg-black/70 text-white hover:bg-black" title="Remove media"><X className="w-4 h-4" /></button>
+                {mediaType === 'video' ? <video src={mediaUrl} controls className="w-full max-h-80 object-contain bg-black" /> : <img src={mediaUrl} alt="Upload preview" className="w-full max-h-80 object-contain" />}
+              </div>
+            )}
+            <div className="flex items-center justify-between gap-3 pt-1">
+              <div>
+                <input ref={mediaInputRef} type="file" accept="image/*,video/mp4,video/webm" onChange={handleMediaChange} className="hidden" />
+                <button type="button" onClick={() => mediaInputRef.current?.click()} className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[#B99A35]/50 bg-[#FBF7E9] text-[#172B43] text-xs font-semibold hover:bg-[#f4ebd0] transition">
+                  <ImageIcon className="w-4 h-4 text-[#B99A35]" /> Add Photo / Video
+                </button>
+              </div>
+              <button type="submit" disabled={!content.trim() && !mediaUrl} className="px-5 py-2 rounded-lg bg-[#172B43] text-[#FBF7E9] text-xs font-bold hover:bg-[#315B78] disabled:opacity-50">Post Thread</button>
+            </div>
+          </form>
+          <div className="space-y-4">
+            {threads.map((t) => {
+              const liked = t.likes.includes(currentAccount.id);
+              const canDelete = currentAccount.role === 'ADMIN' || t.authorId === currentAccount.id;
+              return (
+                <div key={t.id} className="bg-white rounded-2xl p-5 shadow-sm border border-[#B99A35]/25 space-y-3">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-3">
+                      <Avatar src={t.authorAvatar} name={t.authorName} size="md" />
+                      <div>
+                        <div className="font-bold text-sm text-[#172B43]">{t.authorName}</div>
+                        <div className="text-[11px] text-slate-400">{new Date(t.createdAt).toLocaleString()}</div>
+                      </div>
+                    </div>
+                    {canDelete && (
+                      <button onClick={() => onDeleteThread(t.id)} className="text-slate-400 hover:text-red-600 p-1" title="Delete post"><Trash2 className="w-4 h-4" /></button>
+                    )}
+                  </div>
+                  {t.content && <p className="text-sm text-slate-700 whitespace-pre-wrap">{t.content}</p>}
+                  {t.mediaUrl && (
+                    <div className="rounded-xl overflow-hidden border border-slate-200 bg-black/5">
+                      {t.mediaType === 'video' ? <video src={t.mediaUrl} controls className="w-full max-h-96 bg-black" /> : <img src={t.mediaUrl} alt="Thread attachment" className="w-full max-h-96 object-cover" />}
+                    </div>
+                  )}
+                  <div className="flex items-center gap-5 pt-2 border-t border-slate-100 text-xs text-slate-500">
+                    <button onClick={() => onToggleLike(t.id)} className={`flex items-center gap-1.5 font-semibold ${liked ? 'text-rose-600' : 'hover:text-[#172B43]'}`}>
+                      <Heart className={`w-4 h-4 ${liked ? 'fill-rose-600' : ''}`} /> {t.likes.length}
+                    </button>
+                    <span className="flex items-center gap-1.5"><MessageCircle className="w-4 h-4" /> {t.comments.length}</span>
+                    <span className="flex items-center gap-1.5"><Repeat2 className="w-4 h-4" /> {t.reposts.length}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    function AttendanceView({ students, attendance, canManage, onSaveAttendance, addToast }) {
+      const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
+      const [inspect, setInspect] = useState(null); // { studentId, filter: 'PRESENT' | 'ABSENT' }
+      const [newMissedDate, setNewMissedDate] = useState(new Date().toISOString().split('T')[0]);
+      const [editingEntry, setEditingEntry] = useState(null); // { oldDate, newDate }
+      const dayRecord = attendance[selectedDate] || {};
+
+      const toggleStatus = (studentId, status) => {
+        if (!canManage) return;
+        const nextDay = { ...dayRecord, [studentId]: status };
+        const nextAll = { ...attendance, [selectedDate]: nextDay };
+        onSaveAttendance(nextAll, selectedDate, studentId, status);
+      };
+
+      const markAll = (status) => {
+        if (!canManage) return;
+        const nextDay = {};
+        students.forEach((s) => {
+          nextDay[s.id] = status;
+        });
+        const nextAll = { ...attendance, [selectedDate]: nextDay };
+        onSaveAttendance(nextAll, selectedDate, 'ALL', status);
+        addToast(`Marked all students as ${status} for ${selectedDate}.`);
+      };
+
+      const updateDateEntry = (studentId, oldDate, newDate, status) => {
+        if (!canManage || !newDate) return;
+        const nextAll = { ...attendance };
+        if (oldDate !== newDate && nextAll[oldDate]) {
+          const updatedOld = { ...nextAll[oldDate] };
+          delete updatedOld[studentId];
+          if (Object.keys(updatedOld).length === 0) delete nextAll[oldDate];
+          else nextAll[oldDate] = updatedOld;
+        }
+        nextAll[newDate] = { ...(nextAll[newDate] || {}), [studentId]: status };
+        onSaveAttendance(nextAll, newDate, studentId, status);
+        setEditingEntry(null);
+        addToast(`Updated attendance date to ${newDate} (${status}).`);
+      };
+
+      const deleteDateEntry = (studentId, date) => {
+        if (!canManage || !attendance[date]) return;
+        const nextAll = { ...attendance };
+        const updatedDay = { ...nextAll[date] };
+        delete updatedDay[studentId];
+        if (Object.keys(updatedDay).length === 0) delete nextAll[date];
+        else nextAll[date] = updatedDay;
+        onSaveAttendance(nextAll, date, studentId, 'REMOVED');
+        addToast(`Removed record for ${date}.`);
+      };
+
+      const allDates = Object.keys(attendance).sort((a, b) => b.localeCompare(a));
+      const dayPresentCount = students.filter((s) => dayRecord[s.id] === 'PRESENT').length;
+      const dayAbsentCount = students.filter((s) => dayRecord[s.id] === 'ABSENT').length;
+
+      const getStudentStats = (studentId) => {
+        let present = 0;
+        let absent = 0;
+        Object.values(attendance).forEach((rec) => {
+          if (rec[studentId] === 'PRESENT') present += 1;
+          if (rec[studentId] === 'ABSENT') absent += 1;
+        });
+        const total = present + absent;
+        const rate = total > 0 ? Math.round((present / total) * 100) : 0;
+        return { present, absent, total, rate };
+      };
+
+      const inspectedStudent = inspect ? students.find((s) => s.id === inspect.studentId) : null;
+      const inspectedDates = inspect
+        ? Object.keys(attendance)
+            .filter((d) => attendance[d]?.[inspect.studentId] === inspect.filter)
+            .sort((a, b) => b.localeCompare(a))
+        : [];
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 className="font-serif text-3xl font-bold text-[#172B43]">Attendance Tracker</h1>
+              <p className="text-sm text-slate-600 mt-1">
+                Private daily attendance log and present tracker for Bloc A Social Studies.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                type="date"
+                value={selectedDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                className="px-3.5 py-2 rounded-xl border border-[#B99A35]/50 bg-white text-sm font-semibold text-[#172B43] focus:ring-2 focus:ring-[#B99A35] focus:outline-none"
+              />
+              {canManage && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => markAll('PRESENT')}
+                    className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition"
+                  >
+                    Mark All Present
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => markAll('ABSENT')}
+                    className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition"
+                  >
+                    Mark All Absent
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="bg-white rounded-2xl p-5 shadow-sm border-l-4 border-emerald-600">
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-700">Present ({selectedDate})</div>
+              <div className="font-serif text-3xl font-bold text-[#172B43] mt-1">{dayPresentCount}</div>
+            </div>
+            <div className="bg-white rounded-2xl p-5 shadow-sm border-l-4 border-red-600">
+              <div className="text-xs font-bold uppercase tracking-wider text-red-700">Absent ({selectedDate})</div>
+              <div className="font-serif text-3xl font-bold text-[#172B43] mt-1">{dayAbsentCount}</div>
+            </div>
+            <div className="bg-[#172B43] text-[#FBF7E9] rounded-2xl p-5 shadow-sm border-l-4 border-[#B99A35]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#B99A35]">Recorded Days</div>
+              <div className="font-serif text-3xl font-bold text-white mt-1">{allDates.length}</div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-sm border border-[#B99A35]/30 overflow-hidden">
+            <div className="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-serif text-lg font-bold text-[#172B43]">Student Attendance &amp; Present Tracker</h3>
+              {!canManage && (
+                <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                  Read-only (Secretary &amp; Admin can edit)
+                </span>
+              )}
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-[#FBF7E9] text-[#172B43] text-xs uppercase">
+                  <tr>
+                    <th className="px-4 py-3">Student</th>
+                    <th className="px-4 py-3 text-center">Status ({selectedDate})</th>
+                    <th className="px-4 py-3 text-center">Total Present</th>
+                    <th className="px-4 py-3 text-center">Total Absent</th>
+                    <th className="px-4 py-3 text-center">Rate</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {students.map((s) => {
+                    const status = dayRecord[s.id];
+                    const stats = getStudentStats(s.id);
+                    return (
+                      <tr key={s.id} className="hover:bg-[#FBF7E9]/40">
+                        <td className="px-4 py-3">
+                          <div className="flex items-center gap-3">
+                            <Avatar src={s.avatarUrl} name={s.fullName} size="sm" />
+                            <div>
+                              <div className="font-semibold text-[#172B43]">{s.fullName}</div>
+                              <div className="text-[11px] text-slate-500">{s.course}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-4 py-3 text-center">
+                          {canManage ? (
+                            <div className="inline-flex rounded-lg overflow-hidden border border-slate-200">
+                              <button
+                                type="button"
+                                onClick={() => toggleStatus(s.id, 'PRESENT')}
+                                className={`px-3 py-1 text-xs font-bold transition ${
+                                  status === 'PRESENT'
+                                    ? 'bg-emerald-600 text-white'
+                                    : 'bg-white text-slate-600 hover:bg-emerald-50'
+                                }`}
+                              >
+                                Present
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => toggleStatus(s.id, 'ABSENT')}
+                                className={`px-3 py-1 text-xs font-bold transition ${
+                                  status === 'ABSENT'
+                                    ? 'bg-red-600 text-white'
+                                    : 'bg-white text-slate-600 hover:bg-red-50'
+                                }`}
+                              >
+                                Absent
+                              </button>
+                            </div>
+                          ) : (
+                            <span
+                              className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                                status === 'PRESENT'
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : status === 'ABSENT'
+                                  ? 'bg-red-100 text-red-800'
+                                  : 'bg-slate-100 text-slate-500'
+                              }`}
+                            >
+                              {status || 'UNMARKED'}
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-4 py-3 text-center">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setInspect({ studentId: s.id, filter: 'PRESENT' });
+                              setEditingEntry(null);
+                            }}
+                            className="inline-flex items-center justify-center min-w-[2.25rem] px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs border border-emerald-200 transition"
+                            title="View Present dates"
+                          >
+                            {stats.present}
+                          </button>
+                        </td>
+                        <td className="px-4 py-3 text-center">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setInspect({ studentId: s.id, filter: 'ABSENT' });
+                              setEditingEntry(null);
+                            }}
+                            className="inline-flex items-center justify-center min-w-[2.25rem] px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 transition"
+                            title="View Absent dates"
+                          >
+                            {stats.absent}
+                          </button>
+                        </td>
+                        <td className="px-4 py-3 text-center">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#172B43]/10 text-[#172B43] text-xs font-bold">
+                            {stats.rate}%
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  {students.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="px-4 py-8 text-center text-slate-500">
+                        No students registered yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {inspect && inspectedStudent && (
+            <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border-2 border-[#B99A35] space-y-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="font-serif text-xl font-bold text-[#172B43]">
+                      {inspectedStudent.fullName}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Showing <span className={inspect.filter === 'PRESENT' ? 'text-emerald-700 font-bold' : 'text-red-700 font-bold'}>{inspect.filter}</span> days
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInspect(null);
+                      setEditingEntry(null);
+                    }}
+                    className="text-slate-400 hover:text-[#172B43]"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInspect({ ...inspect, filter: 'PRESENT' });
+                      setEditingEntry(null);
+                    }}
+                    className={`px-3 py-1 rounded-full text-xs font-bold ${
+                      inspect.filter === 'PRESENT'
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    Present Days
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInspect({ ...inspect, filter: 'ABSENT' });
+                      setEditingEntry(null);
+                    }}
+                    className={`px-3 py-1 rounded-full text-xs font-bold ${
+                      inspect.filter === 'ABSENT'
+                        ? 'bg-red-600 text-white'
+                        : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    Absent Days
+                  </button>
+                </div>
+
+                {canManage && (
+                  <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-[#FBF7E9] border border-[#B99A35]/30">
+                    <span className="text-xs font-bold text-[#172B43]">Add missed date:</span>
+                    <input
+                      type="date"
+                      value={newMissedDate}
+                      onChange={(e) => setNewMissedDate(e.target.value)}
+                      className="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => updateDateEntry(inspectedStudent.id, newMissedDate, newMissedDate, inspect.filter)}
+                      className="px-3 py-1 rounded-lg bg-[#172B43] text-[#FBF7E9] text-xs font-bold hover:bg-[#315B78]"
+                    >
+                      Add as {inspect.filter}
+                    </button>
+                  </div>
+                )}
+
+                <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl">
+                  {inspectedDates.map((d) => (
+                    <div key={d} className="p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                      {editingEntry?.oldDate === d ? (
+                        <div className="flex flex-wrap items-center gap-2 w-full">
+                          <input
+                            type="date"
+                            value={editingEntry.newDate}
+                            onChange={(e) => setEditingEntry({ ...editingEntry, newDate: e.target.value })}
+                            className="px-2.5 py-1 rounded-lg border border-[#B99A35] text-xs"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => updateDateEntry(inspectedStudent.id, d, editingEntry.newDate, inspect.filter)}
+                            className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold"
+                          >
+                            Save Date
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setEditingEntry(null)}
+                            className="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <>
+                          <span className="font-semibold text-[#172B43]">{d}</span>
+                          {canManage && (
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => setEditingEntry({ oldDate: d, newDate: d })}
+                                className="px-2.5 py-1 rounded-lg border border-[#B99A35]/50 text-[11px] font-bold text-[#172B43] hover:bg-[#FBF7E9]"
+                              >
+                                Edit Date
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateDateEntry(
+                                    inspectedStudent.id,
+                                    d,
+                                    d,
+                                    inspect.filter === 'PRESENT' ? 'ABSENT' : 'PRESENT'
+                                  )
+                                }
+                                className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700"
+                              >
+                                Switch to {inspect.filter === 'PRESENT' ? 'Absent' : 'Present'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => deleteDateEntry(inspectedStudent.id, d)}
+                                className="text-red-600 hover:text-red-800 p-1"
+                                title="Delete date record"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  ))}
+                  {inspectedDates.length === 0 && (
+                    <div className="p-6 text-center text-xs text-slate-500">
+                      No {inspect.filter.toLowerCase()} dates recorded for this student yet.
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function AnnouncementsView({ announcements, canManage, onAddAnnouncement, onDeleteAnnouncement }) {
+      const [form, setForm] = useState({ title: '', description: '', date: new Date().toISOString().split('T')[0], mediaUrl: '', mediaType: '' });
+      const fileRef = useRef(null);
+
+      const handleMedia = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const isVideo = file.type.startsWith('video/');
+        const isImage = file.type.startsWith('image/');
+        if (!isImage && !isVideo) return;
+        const reader = new FileReader();
+        reader.onload = () => setForm((f) => ({ ...f, mediaUrl: reader.result, mediaType: isVideo ? 'video' : 'image' }));
+        reader.readAsDataURL(file);
+      };
+
+      const submit = (e) => {
+        e.preventDefault();
+        if (!form.title.trim()) return;
+        onAddAnnouncement({ ...form, title: form.title.trim(), description: form.description.trim() });
+        setForm({ title: '', description: '', date: new Date().toISOString().split('T')[0], mediaUrl: '', mediaType: '' });
+        if (fileRef.current) fileRef.current.value = '';
+      };
+
+      return (
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div>
+            <h1 className="font-serif text-3xl font-bold text-[#172B43]">Announcements</h1>
+            <p className="text-sm text-slate-600 mt-1">Official notices from the Secretary and Administration.</p>
+          </div>
+
+          {canManage && (
+            <form onSubmit={submit} className="bg-white rounded-2xl p-6 shadow-sm border border-[#B99A35]/30 space-y-3">
+              <h2 className="font-serif text-lg font-bold text-[#172B43]">Publish Announcement</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" required placeholder="Announcement title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              </div>
+              <textarea rows={3} placeholder="Details..." value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              {form.mediaUrl && (
+                <div className="relative rounded-xl overflow-hidden border border-[#B99A35]/40 bg-slate-50">
+                  <button type="button" onClick={() => setForm((f) => ({ ...f, mediaUrl: '', mediaType: '' }))} className="absolute top-2 right-2 z-10 p-1 rounded-full bg-black/70 text-white"><X className="w-4 h-4" /></button>
+                  {form.mediaType === 'video' ? <video src={form.mediaUrl} controls className="w-full max-h-72 bg-black" /> : <img src={form.mediaUrl} alt="Announcement preview" className="w-full max-h-72 object-contain" />}
+                </div>
+              )}
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <input ref={fileRef} type="file" accept="image/*,video/mp4,video/webm" onChange={handleMedia} className="hidden" />
+                  <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[#B99A35]/50 bg-[#FBF7E9] text-[#172B43] text-xs font-semibold">
+                    <ImageIcon className="w-4 h-4 text-[#B99A35]" /> Attach Photo / Video
+                  </button>
+                </div>
+                <button type="submit" className="px-5 py-2 rounded-lg bg-[#172B43] text-[#FBF7E9] text-xs font-bold hover:bg-[#315B78]">Publish</button>
+              </div>
+            </form>
+          )}
+
+          <div className="space-y-4">
+            {announcements.map((a) => (
+              <div key={a.id} className="bg-white rounded-2xl p-6 shadow-sm border-l-4 border-[#B99A35] space-y-2">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="text-[11px] font-bold text-[#B99A35] uppercase tracking-wider">{a.date} &bull; {a.author}</div>
+                    <h3 className="font-serif text-xl font-bold text-[#172B43] mt-0.5">{a.title}</h3>
+                  </div>
+                  {canManage && (
+                    <button onClick={() => onDeleteAnnouncement(a.id)} className="text-slate-400 hover:text-red-600 p-1" title="Delete announcement"><Trash2 className="w-4 h-4" /></button>
+                  )}
+                </div>
+                <p className="text-sm text-slate-700 whitespace-pre-wrap">{a.description}</p>
+                {(a.mediaUrl || a.imageUrl) && (
+                  <div className="pt-2">
+                    {a.mediaType === 'video' ? (
+                      <video src={a.mediaUrl} controls className="w-full max-h-96 rounded-xl bg-black" />
+                    ) : (
+                      <img src={a.mediaUrl || a.imageUrl} alt={a.title} className="w-full max-h-96 object-cover rounded-xl border border-slate-200" />
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function AuditLogView({ logs }) {
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div>
+            <h1 className="font-serif text-3xl font-bold text-[#172B43]">Edit History &amp; Audit Log</h1>
+            <p className="text-sm text-slate-600 mt-1">Centralized record of administrative, financial, and attendance actions.</p>
+          </div>
+          <div className="bg-white rounded-2xl shadow-sm border border-[#B99A35]/30 overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-[#FBF7E9] text-[#172B43] text-xs uppercase">
+                  <tr>
+                    <th className="px-4 py-3">Timestamp</th>
+                    <th className="px-4 py-3">User</th>
+                    <th className="px-4 py-3">Action</th>
+                    <th className="px-4 py-3">Details</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {logs.map((l) => (
+                    <tr key={l.id} className="hover:bg-[#FBF7E9]/40">
+                      <td className="px-4 py-3 text-xs text-slate-500 whitespace-nowrap">{new Date(l.timestamp).toLocaleString()}</td>
+                      <td className="px-4 py-3 font-semibold text-[#172B43]">{l.user}</td>
+                      <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full bg-[#172B43]/10 text-[#172B43] text-[10px] font-bold">{l.action}</span></td>
+                      <td className="px-4 py-3 text-xs text-slate-600">{l.details}</td>
+                    </tr>
+                  ))}
+                  {logs.length === 0 && (
+                    <tr><td colSpan={4} className="px-4 py-8 text-center text-slate-500">No audit entries recorded yet.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function ProfileView({ account, onUpdateProfile, addToast }) {
+      const [bio, setBio] = useState(account.bio || '');
+      const [avatarUrl, setAvatarUrl] = useState(account.avatarUrl || '');
+      const fileRef = useRef(null);
+
+      useEffect(() => {
+        setBio(account.bio || '');
+        setAvatarUrl(account.avatarUrl || '');
+      }, [account]);
+
+      const handleAvatar = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          addToast('Please select a valid image file (JPG, PNG, WEBP).');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => setAvatarUrl(reader.result);
+        reader.readAsDataURL(file);
+      };
+
+      const handleSave = (e) => {
+        e.preventDefault();
+        onUpdateProfile({ bio: bio.trim(), avatarUrl });
+        addToast('Your profile has been updated across the directory!');
+      };
+
+      return (
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div>
+            <h1 className="font-serif text-3xl font-bold text-[#172B43]">My Profile</h1>
+            <p className="text-sm text-slate-600 mt-1">
+              Update your profile picture and personal bio. Changes automatically appear in the Student Directory and Class Officers roster.
+            </p>
+          </div>
+
+          <form onSubmit={handleSave} className="bg-white rounded-2xl p-6 shadow-sm border border-[#B99A35]/30 space-y-5">
+            <div className="flex flex-col sm:flex-row items-center gap-5">
+              <Avatar src={avatarUrl} name={account.fullName} size="xl" />
+              <div className="text-center sm:text-left space-y-2">
+                <div className="font-serif text-xl font-bold text-[#172B43]">{account.fullName}</div>
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <RoleBadge role={account.role} />
+                  <span className="text-xs text-slate-500">@{account.username}</span>
+                </div>
+                <div className="pt-1 flex flex-wrap justify-center sm:justify-start gap-2">
+                  <input ref={fileRef} type="file" accept="image/*" onChange={handleAvatar} className="hidden" />
+                  <button
+                    type="button"
+                    onClick={() => fileRef.current?.click()}
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#FBF7E9] border border-[#B99A35] text-xs font-bold text-[#172B43] hover:bg-[#f4ebd0]"
+                  >
+                    <Upload className="w-3.5 h-3.5 text-[#B99A35]" /> Change Profile Picture
+                  </button>
+                  {avatarUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setAvatarUrl('')}
+                      className="px-3 py-1.5 rounded-lg border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50"
+                    >
+                      Remove Photo
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#172B43] mb-1">Personal Bio / Introduction</label>
+              <textarea
+                rows={4}
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+                placeholder="Write a short introduction about yourself..."
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#B99A35] focus:outline-none"
+              />
+            </div>
+
+            <div className="flex justify-end">
+              <button
+                type="submit"
+                className="px-6 py-2.5 rounded-xl bg-[#172B43] hover:bg-[#315B78] text-[#FBF7E9] text-xs font-bold shadow transition"
+              >
+                Save My Profile
+              </button>
+            </div>
+          </form>
+        </div>
+      );
+    }
+
+    function AdminConsoleView({ accounts, students, officers, siteConfig, onSaveAccounts, onSaveStudents, onSaveOfficers, onSaveConfig, logAction, addToast }) {
+      const [tab, setTab] = useState('branding');
+      const [cfg, setCfg] = useState(siteConfig);
+      const [newAcc, setNewAcc] = useState({ fullName: '', username: '', password: '', role: 'STUDENT', position: '' });
+      const [newStu, setNewStu] = useState({ fullName: '', course: 'Social Studies – Bloc A', bio: '', avatarUrl: '' });
+      const [newOff, setNewOff] = useState({ fullName: '', position: 'President', avatarUrl: '' });
+
+      useEffect(() => { setCfg(siteConfig); }, [siteConfig]);
+
+      const handleLogoFile = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => setCfg((c) => ({ ...c, logoUrl: reader.result }));
+        reader.readAsDataURL(file);
+      };
+
+      const saveConfig = (e) => {
+        e.preventDefault();
+        onSaveConfig(cfg);
+        logAction('SITE_CONFIG_UPDATED', 'Updated website branding, logo, or motto.');
+        addToast('Website branding saved!');
+      };
+
+      const addAccount = (e) => {
+        e.preventDefault();
+        if (!newAcc.username.trim() || !newAcc.password) return;
+        const trimmedName = newAcc.fullName.trim() || newAcc.username.trim();
+        const trimmedUser = newAcc.username.trim();
+        if (accounts.some((a) => a.username.toLowerCase() === trimmedUser.toLowerCase())) {
+          addToast('That username already exists.');
+          return;
+        }
+        const isOfficerRole = ['OFFICER', 'SECRETARY', 'TREASURER', 'AUDITOR'].includes(newAcc.role);
+        const officerPosition = newAcc.position.trim() || (isOfficerRole ? newAcc.role : '');
+        const acc = {
+          id: `acc-${Date.now()}`,
+          username: trimmedUser,
+          password: newAcc.password,
+          fullName: trimmedName,
+          role: newAcc.role,
+          position: officerPosition,
+          avatarUrl: '',
+          bio: '',
+        };
+        onSaveAccounts([...accounts, acc]);
+
+        // Automatically add to Student Directory if not already present
+        if (!students.some((s) => s.id === `stu-${acc.id}` || s.fullName.toLowerCase() === trimmedName.toLowerCase())) {
+          onSaveStudents([
+            ...students,
+            {
+              id: `stu-${acc.id}`,
+              accountId: acc.id,
+              fullName: trimmedName,
+              course: siteConfig?.organization || 'Social Studies – Bloc A',
+              bio: '',
+              avatarUrl: '',
+            },
+          ]);
+        }
+
+        // Automatically add to Class Officers if assigned an officer role/position
+        if (isOfficerRole && !officers.some((o) => o.accountId === acc.id || o.fullName.toLowerCase() === trimmedName.toLowerCase())) {
+          onSaveOfficers([
+            ...officers,
+            {
+              id: `off-${acc.id}`,
+              accountId: acc.id,
+              fullName: trimmedName,
+              position: officerPosition,
+              avatarUrl: '',
+            },
+          ]);
+        }
+
+        logAction(
+          'ACCOUNT_CREATED',
+          `Created account @${acc.username} (${acc.role}) and auto-added to Student Directory${isOfficerRole ? ' & Class Officers' : ''}`
+        );
+        setNewAcc({ fullName: '', username: '', password: '', role: 'STUDENT', position: '' });
+        addToast(`Account @${acc.username} created and added to ${isOfficerRole ? 'Class & Officers' : 'Student Directory'}.`);
+      };
+
+      const addStudent = (e) => {
+        e.preventDefault();
+        if (!newStu.fullName.trim()) return;
+        const stu = { id: `stu-${Date.now()}`, ...newStu, fullName: newStu.fullName.trim() };
+        onSaveStudents([...students, stu]);
+        logAction('STUDENT_ADDED', `Added student ${stu.fullName}`);
+        setNewStu({ fullName: '', course: 'Social Studies – Bloc A', bio: '', avatarUrl: '' });
+        addToast(`Added ${stu.fullName} to directory.`);
+      };
+
+      const addOfficer = (e) => {
+        e.preventDefault();
+        if (!newOff.fullName.trim()) return;
+        const off = { id: `off-${Date.now()}`, ...newOff, fullName: newOff.fullName.trim() };
+        onSaveOfficers([...officers, off]);
+        logAction('OFFICER_ADDED', `Added officer ${off.fullName} (${off.position})`);
+        setNewOff({ fullName: '', position: 'President', avatarUrl: '' });
+        addToast(`Added officer ${off.fullName}.`);
+      };
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div>
+            <h1 className="font-serif text-3xl font-bold text-[#172B43]">Admin Console</h1>
+            <p className="text-sm text-slate-600 mt-1">Manage branding, accounts, student directory, and class officers.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { id: 'branding', label: 'Branding & Motto' },
+              { id: 'accounts', label: 'Accounts & Roles' },
+              { id: 'students', label: 'Student Directory' },
+              { id: 'officers', label: 'Class Officers' },
+            ].map((t) => (
+              <button key={t.id} onClick={() => setTab(t.id)} className={`px-4 py-2 rounded-xl text-xs font-bold transition ${tab === t.id ? 'bg-[#172B43] text-[#FBF7E9]' : 'bg-white border border-[#B99A35]/30 text-[#172B43]'}`}>
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {tab === 'branding' && (
+            <form onSubmit={saveConfig} className="bg-white rounded-2xl p-6 shadow-sm border border-[#B99A35]/30 space-y-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <AxiomCrest src={cfg.logoUrl} size={72} />
+                <div className="space-y-2">
+                  <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FBF7E9] border border-[#B99A35] text-xs font-bold text-[#172B43] cursor-pointer">
+                    <Upload className="w-4 h-4 text-[#B99A35]" /> Upload New Logo
+                    <input type="file" accept="image/*" onChange={handleLogoFile} className="hidden" />
+                  </label>
+                  {cfg.logoUrl && (
+                    <button type="button" onClick={() => setCfg((c) => ({ ...c, logoUrl: '' }))} className="block text-xs text-red-600 font-semibold">Reset to Default Crest</button>
+                  )}
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-[#172B43] mb-1">Website Title</label>
+                  <input type="text" value={cfg.title} onChange={(e) => setCfg({ ...cfg, title: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#172B43] mb-1">Organization</label>
+                  <input type="text" value={cfg.organization} onChange={(e) => setCfg({ ...cfg, organization: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#172B43] mb-1">Academic Batch</label>
+                  <input type="text" value={cfg.academicBatch} onChange={(e) => setCfg({ ...cfg, academicBatch: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#172B43] mb-1">Official Motto / Tagline</label>
+                  <input type="text" value={cfg.tagline} onChange={(e) => setCfg({ ...cfg, tagline: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#172B43] mb-1">Hero Description</label>
+                <textarea rows={2} value={cfg.heroDescription} onChange={(e) => setCfg({ ...cfg, heroDescription: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              </div>
+              <button type="submit" className="px-5 py-2.5 rounded-lg bg-[#B99A35] text-[#172B43] text-xs font-bold hover:bg-[#a6892d]">Save Branding &amp; Wording</button>
+            </form>
+          )}
+
+          {tab === 'accounts' && (
+            <div className="space-y-4">
+              <form onSubmit={addAccount} className="bg-white rounded-2xl p-5 shadow-sm border border-[#B99A35]/30 space-y-3">
+                <p className="text-xs text-slate-600">
+                  Create a member account. Every new account is <strong>automatically added to the Student Directory</strong> (and to <strong>Class Officers</strong> if an officer role is selected).
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                  <input type="text" required placeholder="Full Name" value={newAcc.fullName} onChange={(e) => setNewAcc({ ...newAcc, fullName: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                  <input type="text" required placeholder="Username" value={newAcc.username} onChange={(e) => setNewAcc({ ...newAcc, username: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                  <input type="password" required placeholder="Password" value={newAcc.password} onChange={(e) => setNewAcc({ ...newAcc, password: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                  <select value={newAcc.role} onChange={(e) => setNewAcc({ ...newAcc, role: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                    {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+                  </select>
+                  <button type="submit" className="px-4 py-2 rounded-lg bg-[#172B43] text-[#FBF7E9] text-xs font-bold hover:bg-[#315B78]">Create &amp; Add Account</button>
+                </div>
+                {['OFFICER', 'SECRETARY', 'TREASURER', 'AUDITOR'].includes(newAcc.role) && (
+                  <input
+                    type="text"
+                    placeholder="Official Officer Position (e.g., President, Vice President, PIO)"
+                    value={newAcc.position}
+                    onChange={(e) => setNewAcc({ ...newAcc, position: e.target.value })}
+                    className="w-full sm:w-96 px-3 py-2 rounded-lg border border-[#B99A35] text-sm bg-[#FBF7E9]/40"
+                  />
+                )}
+              </form>
+              <div className="bg-white rounded-2xl shadow-sm border border-[#B99A35]/30 divide-y divide-slate-100">
+                {accounts.map((a) => (
+                  <div key={a.id} className="p-4 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="font-bold text-sm text-[#172B43]">{a.fullName} <span className="text-xs font-normal text-slate-500">(@{a.username})</span></div>
+                      <RoleBadge role={a.role} />
+                    </div>
+                    {a.role !== 'ADMIN' && (
+                      <button onClick={() => { onSaveAccounts(accounts.filter((x) => x.id !== a.id)); logAction('ACCOUNT_DELETED', `Deleted @${a.username}`); }} className="text-red-600 p-1"><Trash2 className="w-4 h-4" /></button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {tab === 'students' && (
+            <div className="space-y-4">
+              <form onSubmit={addStudent} className="bg-white rounded-2xl p-5 shadow-sm border border-[#B99A35]/30 grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <input type="text" required placeholder="Full Name" value={newStu.fullName} onChange={(e) => setNewStu({ ...newStu, fullName: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <input type="text" placeholder="Course / Section" value={newStu.course} onChange={(e) => setNewStu({ ...newStu, course: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <input type="text" placeholder="Short Bio" value={newStu.bio} onChange={(e) => setNewStu({ ...newStu, bio: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <button type="submit" className="px-4 py-2 rounded-lg bg-[#172B43] text-[#FBF7E9] text-xs font-bold">Add Student</button>
+              </form>
+              <div className="bg-white rounded-2xl shadow-sm border border-[#B99A35]/30 divide-y divide-slate-100">
+                {students.map((s) => (
+                  <div key={s.id} className="p-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <Avatar src={s.avatarUrl} name={s.fullName} size="sm" />
+                      <div>
+                        <div className="font-bold text-sm text-[#172B43]">{s.fullName}</div>
+                        <div className="text-xs text-slate-500">{s.course}</div>
+                      </div>
+                    </div>
+                    <button onClick={() => { onSaveStudents(students.filter((x) => x.id !== s.id)); logAction('STUDENT_DELETED', `Deleted ${s.fullName}`); }} className="text-red-600 p-1"><Trash2 className="w-4 h-4" /></button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {tab === 'officers' && (
+            <div className="space-y-4">
+              <form onSubmit={addOfficer} className="bg-white rounded-2xl p-5 shadow-sm border border-[#B99A35]/30 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" required placeholder="Full Name" value={newOff.fullName} onChange={(e) => setNewOff({ ...newOff, fullName: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <input type="text" required placeholder="Position" value={newOff.position} onChange={(e) => setNewOff({ ...newOff, position: e.target.value })} className="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <button type="submit" className="px-4 py-2 rounded-lg bg-[#172B43] text-[#FBF7E9] text-xs font-bold">Add Officer</button>
+              </form>
+              <div className="bg-white rounded-2xl shadow-sm border border-[#B99A35]/30 divide-y divide-slate-100">
+                {officers.map((o) => (
+                  <div key={o.id} className="p-4 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="font-bold text-sm text-[#172B43]">{o.fullName}</div>
+                      <div className="text-xs text-[#B99A35] font-semibold">{o.position}</div>
+                    </div>
+                    <button onClick={() => { onSaveOfficers(officers.filter((x) => x.id !== o.id)); logAction('OFFICER_DELETED', `Removed officer ${o.fullName}`); }} className="text-red-600 p-1"><Trash2 className="w-4 h-4" /></button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function App() {
+      const [page, setPage] = useState('home');
+      const [mobileMenu, setMobileMenu] = useState(false);
+      const [loginOpen, setLoginOpen] = useState(false);
+      const [toast, setToast] = useState(null);
+      const [confirmState, setConfirmState] = useState({ open: false });
+
+      const [siteConfig, setSiteConfig] = useState(() => loadState('siteConfig', DEFAULT_SITE_CONFIG));
+      const [accounts, setAccounts] = useState(() => loadState('accounts', INITIAL_ACCOUNTS));
+      const [currentAccount, setCurrentAccount] = useState(() => loadState('currentAccount', null));
+      const [students, setStudents] = useState(() => loadState('students', INITIAL_STUDENTS));
+      const [officers, setOfficers] = useState(() => loadState('officers', INITIAL_OFFICERS));
+      const [transactions, setTransactions] = useState(() => loadState('transactions', INITIAL_TRANSACTIONS));
+      const [announcements, setAnnouncements] = useState(() => loadState('announcements', INITIAL_ANNOUNCEMENTS));
+      const [threads, setThreads] = useState(() => loadState('threads', INITIAL_THREADS));
+      const [attendance, setAttendance] = useState(() => loadState('attendance', {}));
+      const [auditLogs, setAuditLogs] = useState(() => loadState('auditLogs', []));
+
+      useEffect(() => saveState('siteConfig', siteConfig), [siteConfig]);
+      useEffect(() => saveState('accounts', accounts), [accounts]);
+      useEffect(() => saveState('currentAccount', currentAccount), [currentAccount]);
+      useEffect(() => saveState('students', students), [students]);
+      useEffect(() => saveState('officers', officers), [officers]);
+      useEffect(() => saveState('transactions', transactions), [transactions]);
+      useEffect(() => saveState('announcements', announcements), [announcements]);
+      useEffect(() => saveState('threads', threads), [threads]);
+      useEffect(() => saveState('attendance', attendance), [attendance]);
+      useEffect(() => saveState('auditLogs', auditLogs), [auditLogs]);
+
+      useEffect(() => {
+        document.title = `${siteConfig.title || 'AXIOM'} – ${siteConfig.organization || 'Bloc A Social Studies'}`;
+        if (siteConfig.logoUrl) {
+          document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((el) => {
+            el.href = siteConfig.logoUrl;
+          });
+        }
+      }, [siteConfig.title, siteConfig.organization, siteConfig.logoUrl]);
+
+      const addToast = (msg) => {
+        setToast(msg);
+        setTimeout(() => setToast(null), 3000);
+      };
+
+      const logAction = (action, details) => {
+        const entry = {
+          id: `log-${Date.now()}`,
+          timestamp: new Date().toISOString(),
+          user: currentAccount?.fullName || 'System',
+          action,
+          details,
+        };
+        setAuditLogs((prev) => [entry, ...prev]);
+      };
+
+      const summary = useMemo(() => {
+        const totalIncome = transactions.filter((t) => t.type === 'INCOME').reduce((sum, t) => sum + Number(t.amount || 0), 0);
+        const totalExpenses = transactions.filter((t) => t.type === 'EXPENSE').reduce((sum, t) => sum + Number(t.amount || 0), 0);
+        return { totalIncome, totalExpenses, balance: totalIncome - totalExpenses };
+      }, [transactions]);
+
+      const isAdmin = currentAccount?.role === 'ADMIN';
+      const canManageFinance = currentAccount && ['ADMIN', 'TREASURER', 'AUDITOR'].includes(currentAccount.role);
+      const canManageAnnouncements = currentAccount && ['ADMIN', 'SECRETARY'].includes(currentAccount.role);
+      const canManageAttendance = currentAccount && ['ADMIN', 'SECRETARY'].includes(currentAccount.role);
+
+      const navigateTo = (target) => {
+        setPage(target);
+        setMobileMenu(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const navItems = [
+        { id: 'home', label: 'Home' },
+        { id: 'finance', label: 'Transparency' },
+        { id: 'directory', label: 'Directory' },
+        { id: 'officers', label: 'Officers' },
+        ...(currentAccount
+          ? [
+              { id: 'dashboard', label: 'Dashboard' },
+              { id: 'threads', label: 'Threads' },
+              { id: 'announcements', label: 'Announcements' },
+              { id: 'attendance', label: 'Attendance' },
+              { id: 'profile', label: 'My Profile' },
+            ]
+          : []),
+        ...(isAdmin
+          ? [
+              { id: 'admin', label: 'Admin' },
+              { id: 'audit', label: 'Audit Log' },
+            ]
+          : []),
+      ];
+
+      const handleLogout = () => {
+        setCurrentAccount(null);
+        setPage('home');
+        addToast('Signed out successfully.');
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col bg-[#FBF7E9] text-[#172B43] font-sans">
+          <header className="sticky top-0 z-40 bg-[#172B43] text-[#FBF7E9] border-b-2 border-[#B99A35] shadow-md">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+              <button onClick={() => navigateTo('home')} className="flex items-center gap-3 text-left shrink-0">
+                <AxiomCrest src={siteConfig.logoUrl} size={40} />
+                <div>
+                  <div className="font-serif text-lg font-bold tracking-wider leading-none text-white">{siteConfig.title || 'AXIOM'}</div>
+                  <div className="text-[10px] text-[#B99A35] uppercase tracking-widest mt-0.5">{siteConfig.organization}</div>
+                </div>
+              </button>
+
+              <nav className="hidden lg:flex items-center gap-1">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => navigateTo(item.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                      page === item.id ? 'bg-[#B99A35] text-[#172B43]' : 'text-[#FBF7E9]/85 hover:bg-white/10'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
+
+              <div className="flex items-center gap-2">
+                {currentAccount ? (
+                  <button onClick={handleLogout} className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold border border-[#B99A35]/40">
+                    <LogOut className="w-3.5 h-3.5 text-[#B99A35]" /> Logout
+                  </button>
+                ) : (
+                  <button onClick={() => setLoginOpen(true)} className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#B99A35] hover:bg-[#a6892d] text-[#172B43] text-xs font-bold shadow">
+                    <LogIn className="w-3.5 h-3.5" /> Login
+                  </button>
+                )}
+                <button onClick={() => setMobileMenu((m) => !m)} className="lg:hidden p-2 rounded-lg hover:bg-white/10" aria-label="Toggle menu">
+                  <Menu className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            {mobileMenu && (
+              <div className="lg:hidden bg-[#1f3958] border-t border-[#B99A35]/30 px-4 py-3 flex flex-wrap gap-2">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => navigateTo(item.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
+                      page === item.id ? 'bg-[#B99A35] text-[#172B43]' : 'text-[#FBF7E9] bg-white/5'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </header>
+
+          <main className="flex-1">
+            {page === 'home' && <HomeView siteConfig={siteConfig} summary={summary} students={students} officers={officers} navigateTo={navigateTo} />}
+            {page === 'finance' && (
+              <FinanceView
+                transactions={transactions}
+                summary={summary}
+                canManage={canManageFinance}
+                currentAccount={currentAccount}
+                onAddTransaction={(tx) => {
+                  setTransactions([tx, ...transactions]);
+                  logAction('TRANSACTION_ADDED', `${tx.type}: ${tx.title} (${formatPHP(tx.amount)})`);
+                  addToast('Transaction recorded.');
+                }}
+                onDeleteTransaction={(id) => {
+                  setConfirmState({
+                    open: true,
+                    title: 'Delete Transaction?',
+                    message: 'This will recalculate the class balance immediately.',
+                    confirmText: 'Delete',
+                    onConfirm: () => {
+                      setTransactions((prev) => prev.filter((t) => t.id !== id));
+                      logAction('TRANSACTION_DELETED', `Deleted transaction ${id}`);
+                      addToast('Transaction deleted.');
+                    },
+                  });
+                }}
+              />
+            )}
+            {page === 'directory' && <DirectoryView students={students} />}
+            {page === 'officers' && <OfficersView officers={officers} />}
+            {page === 'dashboard' && currentAccount && (
+              <MemberDashboardView account={currentAccount} siteConfig={siteConfig} summary={summary} announcements={announcements} threads={threads} students={students} navigateTo={navigateTo} />
+            )}
+            {page === 'threads' && currentAccount && (
+              <ThreadsView
+                threads={threads}
+                currentAccount={currentAccount}
+                onAddThread={({ content, mediaUrl, mediaType }) => {
+                  const th = {
+                    id: `th-${Date.now()}`,
+                    authorId: currentAccount.id,
+                    authorName: currentAccount.fullName,
+                    authorAvatar: currentAccount.avatarUrl,
+                    content,
+                    mediaUrl,
+                    mediaType,
+                    createdAt: new Date().toISOString(),
+                    likes: [],
+                    reposts: [],
+                    comments: [],
+                  };
+                  setThreads([th, ...threads]);
+                  addToast('Thread posted!');
+                }}
+                onToggleLike={(id) => {
+                  setThreads((prev) =>
+                    prev.map((t) => {
+                      if (t.id !== id) return t;
+                      const liked = t.likes.includes(currentAccount.id);
+                      return { ...t, likes: liked ? t.likes.filter((u) => u !== currentAccount.id) : [...t.likes, currentAccount.id] };
+                    })
+                  );
+                }}
+                onDeleteThread={(id) => {
+                  setThreads((prev) => prev.filter((t) => t.id !== id));
+                  logAction('THREAD_DELETED', `Deleted thread ${id}`);
+                }}
+              />
+            )}
+            {page === 'announcements' && currentAccount && (
+              <AnnouncementsView
+                announcements={announcements}
+                canManage={canManageAnnouncements}
+                onAddAnnouncement={(ann) => {
+                  setAnnouncements([{ id: `ann-${Date.now()}`, ...ann, author: currentAccount.fullName }, ...announcements]);
+                  logAction('ANNOUNCEMENT_PUBLISHED', ann.title);
+                  addToast('Announcement published.');
+                }}
+                onDeleteAnnouncement={(id) => {
+                  setAnnouncements((prev) => prev.filter((a) => a.id !== id));
+                  logAction('ANNOUNCEMENT_DELETED', `Deleted announcement ${id}`);
+                }}
+              />
+            )}
+            {page === 'attendance' && currentAccount && (
+              <AttendanceView
+                students={students}
+                attendance={attendance}
+                canManage={canManageAttendance}
+                onSaveAttendance={(nextAll, date, studentId, status) => {
+                  setAttendance(nextAll);
+                  logAction('ATTENDANCE_UPDATED', `${date} - ${studentId}: ${status}`);
+                }}
+                addToast={addToast}
+              />
+            )}
+            {page === 'profile' && currentAccount && (
+              <ProfileView
+                account={currentAccount}
+                onUpdateProfile={({ bio, avatarUrl }) => {
+                  const updatedAcc = { ...currentAccount, bio, avatarUrl };
+                  setCurrentAccount(updatedAcc);
+                  setAccounts((prev) =>
+                    prev.map((a) => (a.id === currentAccount.id ? updatedAcc : a))
+                  );
+                  setStudents((prev) =>
+                    prev.map((s) =>
+                      s.accountId === currentAccount.id ||
+                      s.fullName.toLowerCase() === currentAccount.fullName.toLowerCase()
+                        ? { ...s, bio, avatarUrl }
+                        : s
+                    )
+                  );
+                  setOfficers((prev) =>
+                    prev.map((o) =>
+                      o.accountId === currentAccount.id ||
+                      o.fullName.toLowerCase() === currentAccount.fullName.toLowerCase()
+                        ? { ...o, avatarUrl }
+                        : o
+                    )
+                  );
+                  logAction('PROFILE_UPDATED', `${currentAccount.fullName} updated their profile picture/bio.`);
+                }}
+                addToast={addToast}
+              />
+            )}
+            {page === 'admin' && isAdmin && (
+              <AdminConsoleView
+                accounts={accounts}
+                students={students}
+                officers={officers}
+                siteConfig={siteConfig}
+                onSaveAccounts={setAccounts}
+                onSaveStudents={setStudents}
+                onSaveOfficers={setOfficers}
+                onSaveConfig={setSiteConfig}
+                logAction={logAction}
+                addToast={addToast}
+              />
+            )}
+            {page === 'audit' && isAdmin && <AuditLogView logs={auditLogs} />}
+          </main>
+
+          <footer className="bg-[#172B43] text-[#FBF7E9]/75 border-t-2 border-[#B99A35] py-6 text-center text-xs">
+            <div className="max-w-7xl mx-auto px-4">{siteConfig.footerText || DEFAULT_SITE_CONFIG.footerText}</div>
+          </footer>
+
+          <LoginModal
+            open={loginOpen}
+            onClose={() => setLoginOpen(false)}
+            accounts={accounts}
+            siteConfig={siteConfig}
+            onSetupAdmin={(adminAcc) => setAccounts([adminAcc])}
+            onLoginSuccess={(acc) => {
+              setCurrentAccount(acc);
+              setLoginOpen(false);
+              setPage('dashboard');
+            }}
+            addToast={addToast}
+          />
+          <ConfirmModal confirmState={confirmState} onClose={() => setConfirmState({ open: false })} />
+          {toast && (
+            <div className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-[#172B43] text-[#FBF7E9] border border-[#B99A35] shadow-xl text-xs font-semibold">
+              {toast}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
